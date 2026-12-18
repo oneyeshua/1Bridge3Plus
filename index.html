@@ -1,353 +1,820 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="1Bridge3+ Privacy Policy. Learn how we protect student information, handle local data storage, and manage subscriptions through Google Play.">
-    <title>1Bridge3+ - Privacy Policy</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 50px auto;
-            padding: 25px;
-            line-height: 1.7;
-            color: #263238;
-            background: #f7f9fb;
-        }
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CoursePath (1Bridge3Plus) – Android App</title>
+
+  <meta name="description" content="Official webpage and privacy policy for CoursePath (1Bridge3Plus) on Android." />
+
+  <style>
+
+    :root {
+
+      --bg: #0f172a;
+
+      --surface: #1e293b;
+
+      --surface-light: #334155;
+
+      --text: #f8fafc;
+
+      --muted: #94a3b8;
+
+      --accent: #38bdf8;
+
+      --accent-hover: #0ea5e9;
+
+      --badge: #22c55e;
+
+      --radius: 14px;
+
+    }
 
 
-        
 
-        h1, h2 {
-            color: #147d78;
-        }
+{
+      box-sizing: border-box;
 
-        main {
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-        }
+      margin: 0;
 
-        a {
-            color: #147d78;
-        }
+      padding: 0;
 
-        footer {
-            margin-top: 35px;
-            padding-top: 20px;
-            border-top: 1px solid #e5eaea;
-            font-size: 14px;
-            color: #607d8b;
-        }
+    }
 
-        @media (max-width: 600px) {
-            body {
-                margin: 15px auto;
-                padding: 12px;
-            }
 
-            main {
-                padding: 22px;
-            }
-        }
-    </style>
+
+    body {
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+
+      background-color: var(--bg);
+
+      color: var(--text);
+
+      line-height: 1.6;
+
+    }
+
+
+
+    a {
+
+      color: var(--accent);
+
+      text-decoration: none;
+
+    }
+
+
+
+    a:hover {
+
+      text-decoration: underline;
+
+    }
+
+
+
+    .container {
+
+      max-width: 960px;
+
+      margin: 0 auto;
+
+      padding: 0 20px;
+
+    }
+
+
+
+    /* Navigation */
+
+    header {
+
+      border-bottom: 1px solid var(--surface-light);
+
+      padding: 18px 0;
+
+      position: sticky;
+
+      top: 0;
+
+      background: rgba(15, 23, 42, 0.92);
+
+      backdrop-filter: blur(8px);
+
+      z-index: 10;
+
+    }
+
+
+
+    nav {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+    }
+
+
+
+    .brand {
+
+      font-size: 1.2rem;
+
+      font-weight: 700;
+
+      color: var(--text);
+
+      letter-spacing: -0.02em;
+
+    }
+
+
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 20px;
+
+      font-size: 0.95rem;
+
+    }
+
+
+
+    .nav-links a {
+
+      color: var(--muted);
+
+    }
+
+
+
+    .nav-links a:hover {
+
+      color: var(--text);
+
+      text-decoration: none;
+
+    }
+
+
+
+    /* Hero */
+
+    .hero {
+
+      padding: 72px 0 56px;
+
+      text-align: center;
+
+    }
+
+
+
+    .pill {
+
+      display: inline-block;
+
+      background: rgba(56, 189, 248, 0.14);
+
+      color: var(--accent);
+
+      font-size: 0.85rem;
+
+      font-weight: 600;
+
+      padding: 6px 14px;
+
+      border-radius: 999px;
+
+      margin-bottom: 20px;
+
+      border: 1px solid rgba(56, 189, 248, 0.3);
+
+    }
+
+
+
+    h1 {
+
+      font-size: clamp(2rem, 5vw, 3rem);
+
+      line-height: 1.15;
+
+      margin-bottom: 16px;
+
+      letter-spacing: -0.03em;
+
+    }
+
+
+
+    .hero p {
+
+      max-width: 600px;
+
+      margin: 0 auto 32px;
+
+      color: var(--muted);
+
+      font-size: 1.1rem;
+
+    }
+
+
+
+    .btn {
+
+      display: inline-block;
+
+      background: var(--accent);
+
+      color: #0f172a;
+
+      font-weight: 700;
+
+      padding: 14px 28px;
+
+      border-radius: 10px;
+
+      font-size: 1rem;
+
+      transition: background 0.15s ease, transform 0.15s ease;
+
+    }
+
+
+
+    .btn:hover {
+
+      background: var(--accent-hover);
+
+      text-decoration: none;
+
+      transform: translateY(-1px);
+
+    }
+
+
+
+    .btn-secondary {
+
+      background: transparent;
+
+      color: var(--text);
+
+      border: 1px solid var(--surface-light);
+
+      margin-left: 12px;
+
+    }
+
+
+
+    .btn-secondary:hover {
+
+      background: var(--surface);
+
+    }
+
+
+
+    /* Sections */
+
+    section {
+
+      padding: 52px 0;
+
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+
+    }
+
+
+
+    h2 {
+
+      font-size: 1.75rem;
+
+      margin-bottom: 12px;
+
+      letter-spacing: -0.02em;
+
+    }
+
+
+
+    .section-subtitle {
+
+      color: var(--muted);
+
+      margin-bottom: 28px;
+
+      max-width: 650px;
+
+    }
+
+
+
+    /* Cards Grid */
+
+    .grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+      gap: 20px;
+
+    }
+
+
+
+    .card {
+
+      background: var(--surface);
+
+      border: 1px solid var(--surface-light);
+
+      border-radius: var(--radius);
+
+      padding: 24px;
+
+      position: relative;
+
+    }
+
+
+
+    .card h3 {
+
+      font-size: 1.15rem;
+
+      margin-bottom: 8px;
+
+    }
+
+
+
+    .card p {
+
+      color: var(--muted);
+
+      font-size: 0.95rem;
+
+    }
+
+
+
+    .badge {
+
+      position: absolute;
+
+      top: 16px;
+
+      right: 16px;
+
+      font-size: 0.72rem;
+
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.04em;
+
+      padding: 4px 10px;
+
+      border-radius: 999px;
+
+      background: rgba(34, 197, 94, 0.16);
+
+      color: var(--badge);
+
+      border: 1px solid rgba(34, 197, 94, 0.35);
+
+    }
+
+
+
+    .plan-meta {
+
+      margin-top: 12px;
+
+      font-size: 0.85rem;
+
+      color: var(--accent);
+
+      font-weight: 600;
+
+    }
+
+
+
+    /* Privacy Policy */
+
+    .policy-box {
+
+      background: var(--surface);
+
+      border: 1px solid var(--surface-light);
+
+      border-radius: var(--radius);
+
+      padding: 28px;
+
+    }
+
+
+
+    .policy-box h3 {
+
+      margin-top: 20px;
+
+      margin-bottom: 6px;
+
+      font-size: 1.05rem;
+
+    }
+
+
+
+    .policy-box h3:first-of-type {
+
+      margin-top: 12px;
+
+    }
+
+
+
+    .policy-box p,
+
+    .policy-box li {
+
+      color: var(--muted);
+
+      font-size: 0.95rem;
+
+    }
+
+
+
+    .policy-box ul {
+
+      padding-left: 20px;
+
+      margin-top: 6px;
+
+    }
+
+
+
+    /* Footer */
+
+    footer {
+
+      border-top: 1px solid var(--surface-light);
+
+      padding: 28px 0 40px;
+
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 0.9rem;
+
+    }
+
+
+
+    @media (max-width: 600px) {
+
+      .btn-secondary {
+
+        margin-left: 0;
+
+        margin-top: 12px;
+
+      }
+
+      .btn {
+
+        width: 100%;
+
+        text-align: center;
+
+      }
+
+    }
+
+  </style>
+
 </head>
 
 <body>
-<header>
-  <h1>1Bridge3+</h1>
-  <p>One bridge. Three futures. Endless possibilities.</p>
-</header>
-<main>
 
-    <h1>Privacy Policy</h1>
-    <p><strong>1Bridge3+</strong></p>
-    <p>Effective Date: December 17, 2026</p>
-    <p>Last Updated: December 17, 2026</p>
+  <header>
 
-    <h2>1. Introduction</h2>
+    <div class="container">
 
-    <p>
-        Welcome to 1Bridge3+.
-    </p>
+      <nav>
 
-    <p>
-        1Bridge3+ is an educational and career-planning application
-        designed to help high school students explore career opportunities,
-        understand educational pathways, and identify the academic
-        requirements needed to pursue their chosen careers.
-    </p>
+        <div class="brand">CoursePath <span style="color: var(--muted); font-weight: 400;">/ 1Bridge3Plus</span></div>
 
-    <p>
-        We respect your privacy and are committed to minimizing the
-        collection of personal information.
-        This Privacy Policy explains how 1Bridge3+ handles information
-        when you use the application.
-    </p>
+        <div class="nav-links">
 
-    <h2>2. Information Used by the Application</h2>
+          <a href="#features">Features</a>
 
-    <p>
-        1Bridge3+ uses educational selections to provide its planning features.
-        These selections include:
-    </p>
+          <a href="#plans">Plans</a>
 
-    <ul>
-        <li>Grade level.</li>
-        <li>Province or territory.</li>
-        <li>Career interests and selections.</li>
-        <li>Educational pathways and planning preferences.</li>
-    </ul>
+          <a href="#privacy">Privacy Policy</a>
 
-    <p>
-        This information is stored locally on the user's device.
-    </p>
+          <a href="#contact">Contact</a>
 
-    <p>
-        1Bridge3+ does not require users to provide their name,
-        email address, telephone number, home address, or other
-        identifying information to use its educational planning features.
-    </p>
+        </div>
 
-    <p>
-        The application does not transmit these educational selections
-        to a 1Bridge3+ server.
-    </p>
+      </nav>
 
-    <h2>3. Account Registration</h2>
+    </div>
 
-    <p>
-        1Bridge3+ does not require users to create a separate
-        1Bridge3+ account.
-    </p>
+  </header>
 
-    <p>
-        Users may use their existing Google Play account when purchasing
-        or managing subscriptions.
-    </p>
 
-    <p>
-        1Bridge3+ does not collect Google account passwords,
-        Google account credentials, or personal registration details.
-    </p>
 
-    <p>
-        Google independently manages Google Play account information
-        in accordance with its own privacy policies.
-    </p>
+  <main class="container">
 
-    <h2>4. Local Data Storage</h2>
+    <!-- Hero -->
 
-    <p>
-        Educational selections and planning information are stored
-        locally on the user's device.
-    </p>
+    <section class="hero" style="border-top: none;">
 
-    <p>This means:</p>
+      <span class="pill">Available on Android via Google Play</span>
 
-    <ul>
-        <li>Student planning information remains on the device.</li>
-        <li>
-            1Bridge3+ does not maintain a centralized database
-            of student profiles.
-        </li>
-        <li>
-            Student planning information is not sold, rented,
-            or shared with advertisers.
-        </li>
-        <li>
-            Uninstalling the application or clearing its application
-            data may permanently remove locally stored planning information.
-        </li>
-    </ul>
+      <h1>CoursePath (1Bridge3Plus)</h1>
 
-    <p>
-        Users are responsible for retaining any information they wish
-        to preserve before uninstalling the application or clearing its data.
-    </p>
+      <p>
 
-    <h2>5. Subscriptions and Payments</h2>
+        Start with a 7-day trial, then continue with flexible auto-renewing subscriptions managed securely through Google Play Billing.
 
-    <p>
-        1Bridge3+ offers subscription-based access through Google Play Billing.
-    </p>
+      </p>
 
-    <p>Available subscription periods may include:</p>
+      <div>
 
-    <ul>
-        <li>Monthly.</li>
-        <li>Six months.</li>
-        <li>Annually.</li>
-    </ul>
+        <!-- Replace # with your live Google Play Store URL once published -->
 
-    <p>
-        Eligible subscription offers include a three-day free trial.
-    </p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.aistudio.coursepath.krmxvp" target="_blank" rel="noopener noreferrer">
 
-    <p>
-        Google Play handles subscription purchases, payment processing,
-        billing information, recurring payments, renewals, and cancellations.
-    </p>
+          Get it on Google Play
 
-    <p>
-        1Bridge3+ does not directly process credit card transactions
-        or store users' payment card information.
-    </p>
+        </a>
 
-    <p>
-        When a user purchases a subscription, Google Play provides
-        the application with the necessary purchase information
-        to determine subscription status and grant the appropriate access.
-    </p>
+        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
 
-    <p>
-        After the three-day free trial, the selected subscription
-        automatically converts to its applicable paid subscription
-        unless cancelled before the trial expires.
-    </p>
+      </div>
 
-    <p>
-        The applicable subscription price and renewal terms are
-        presented through Google Play before purchase.
-    </p>
+    </section>
 
-    <p>
-        Users can manage or cancel their subscriptions through
-        their Google Play account.
-    </p>
 
-    <p>
-        Google's Privacy Policy governs information Google collects
-        and processes through Google Play services.
-    </p>
 
-    <h2>6. Analytics and Advertising</h2>
+    <!-- Features -->
 
-    <p>
-        1Bridge3+ does not use third-party analytics services
-        to track user behavior or build advertising profiles.
-    </p>
+    <section id="features">
 
-    <p>
-        1Bridge3+ does not sell user information or use student
-        planning information for targeted advertising.
-    </p>
+      <h2>Highlights</h2>
 
-    <p>
-        The application does not use third-party advertising networks.
-    </p>
+      <p class="section-subtitle">
 
-    <h2>7. Information Sharing</h2>
+        Designed for simplicity, privacy, and seamless access on Android devices.
 
-    <p>
-        1Bridge3+ does not sell, rent, or trade student information.
-    </p>
+      </p>
 
-    <p>
-        Educational planning selections stored locally are not
-        transmitted to or shared with third parties by 1Bridge3+.
-    </p>
+      <div class="grid">
 
-    <p>
-        Google independently processes information necessary
-        to provide Google Play account, subscription, and payment services.
-    </p>
+        <div class="card">
 
-    <h2>8. Children's Privacy</h2>
+          <h3>7-Day Local Trial</h3>
 
-    <p>
-        1Bridge3+ is designed to support high school students
-        and educational planning.
-    </p>
+          <p>Explore the app immediately with a 7-day trial tracked locally on your device—no upfront card required.</p>
 
-    <p>
-        The application minimizes personal information collection
-        and does not require students to submit identifying information
-        to use its educational planning features.
-    </p>
+        </div>
 
-    <p>
-        Parents and guardians are encouraged to supervise the use
-        of digital services by younger students.
-    </p>
+        <div class="card">
 
-    <h2>9. Data Security</h2>
+          <h3>Secure Play Billing</h3>
 
-    <p>
-        Educational planning information is stored locally
-        on the user's device.
-    </p>
+          <p>All subscriptions are processed, billed, and managed directly by Google Play with transparent renewal terms.</p>
 
-    <p>
-        Users should maintain appropriate security on their devices
-        to protect locally stored information.
-    </p>
+        </div>
 
-    <p>
-        Subscription transactions are processed through
-        Google Play's payment infrastructure.
-    </p>
+        <div class="card">
 
-    <p>
-        No electronic storage or transmission system can be guaranteed
-        to be completely secure.
-    </p>
+          <h3>Minimal Data Footprint</h3>
 
-    <h2>10. Data Retention and Deletion</h2>
+          <p>Only essential trial timestamps and entitlement verification state are kept locally on your device.</p>
 
-    <p>
-        Educational planning information remains on the user's device
-        until the user deletes it, clears the application's data,
-        or uninstalls the application.
-    </p>
+        </div>
 
-    <p>
-        1Bridge3+ does not maintain separate student profiles
-        or centralized student planning records.
-    </p>
+      </div>
 
-    <p>
-        Subscription and transaction records are managed by Google Play
-        in accordance with Google's applicable policies.
-    </p>
+    </section>
 
-    <h2>11. Changes to This Privacy Policy</h2>
 
-    <p>
-        We may update this Privacy Policy when application features,
-        subscription services, or applicable legal requirements change.
-    </p>
 
-    <p>
-        Updated versions will be published at the same public
-        Privacy Policy address, together with a revised effective date.
-    </p>
+    <!-- Subscription Plans -->
 
-    <h2>12. Contact Information</h2>
+    <section id="plans">
 
-    <p>
-        For privacy-related questions or concerns, please contact:
-    </p>
+      <h2>Subscription Plans</h2>
 
-    <p>
-        <strong>Application:</strong> 1Bridge3+<br>
-        <strong>Developer:</strong> [Juan Rodriguez]<br>
-        <strong>Privacy Contact Email:</strong>
-        <a href="mailto:JPSoman@tutamail.com">JPSoman@tutamail.com</a>
-    </p>
+      <p class="section-subtitle">
 
-    <footer>
+        Exact regional pricing is shown live inside the app via Google Play. Subscriptions automatically renew unless canceled in your Google Play subscription settings.
+
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Monthly</h3>
+
+          <p>Full Pro access and updates, billed every month.</p>
+
+          <div class="plan-meta">Renews every month</div>
+
+        </div>
+
+        <div class="card">
+
+          <span class="badge">Popular</span>
+
+          <h3>6 Months</h3>
+
+          <p>Full Pro access and updates, billed every 6 months.</p>
+
+          <div class="plan-meta">Renews every 6 months</div>
+
+        </div>
+
+        <div class="card">
+
+          <span class="badge">Best Value</span>
+
+          <h3>Yearly</h3>
+
+          <p>Full Pro access and updates, billed once per year.</p>
+
+          <div class="plan-meta">Renews every year</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Privacy Policy -->
+
+    <section id="privacy">
+
+      <h2>Privacy Policy</h2>
+
+      <p class="section-subtitle">Last updated: December 2026</p>
+
+      <div class="policy-box">
+
         <p>
-            &copy; 2026 1Bridge3+. All rights reserved.
-        </p>
-        <p>
-            This Privacy Policy applies specifically to the
-            1Bridge3+ application.
-        </p>
-    </footer>
 
-</main>
+          This privacy policy applies to the <strong>CoursePath (1Bridge3Plus)</strong> Android application
+
+          (package ID: <code>com.aistudio.coursepath.krmxvp</code>), developed by <strong>Juan Rodriguez</strong>.
+
+        </p>
+
+
+
+        <h3>1. Data Stored Locally on Your Device</h3>
+
+        <p>To manage your 7-day trial and subscription status, the app stores only minimal data locally on your device:</p>
+
+        <ul>
+
+          <li>Trial start and last-seen timestamps</li>
+
+          <li>Trial expiration warning flags (Day 5 / Day 6)</li>
+
+          <li>Cached subscription entitlement status and last verification timestamp</li>
+
+        </ul>
+
+
+
+        <h3>2. Payments &amp; Google Play Billing</h3>
+
+        <p>
+
+          All subscription purchases, renewals, cancellations, and refunds are handled exclusively by
+
+          <strong>Google Play Billing</strong>. The app does not collect or store your credit card,
+
+          banking details, or billing address.
+
+        </p>
+
+
+
+        <h3>3. Third-Party Services</h3>
+
+        <p>
+
+          The app communicates with Google Play Services solely to retrieve subscription pricing and verify
+
+          active entitlements. Please refer to
+
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>
+
+          for details on how Google handles Play Store data.
+
+        </p>
+
+
+
+        <h3>4. Data Deletion</h3>
+
+        <p>
+
+          You can clear all locally stored trial and cache data at any time by clearing the app's storage
+
+          in Android Settings or uninstalling the app. Subscriptions can be managed or canceled in the
+
+          Google Play Store under <em>Payments &amp; subscriptions &gt; Subscriptions</em>.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+      <h2>Support &amp; Contact</h2>
+
+      <p class="section-subtitle">
+
+        Questions about CoursePath (1Bridge3Plus), billing, or privacy? Reach out anytime.
+
+      </p>
+
+      <div class="card">
+
+        <p>
+
+          <strong>Developer:</strong> Juan Rodriguez (JPSoman)<br />
+
+          <strong>Location:</strong> Toronto, Ontario, Canada<br />
+
+          <!-- Replace with your real support email -->
+
+          <strong>Email:</strong> <a href="mailto:support@example.com">support@example.com</a>
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <footer>
+
+    <div class="container">
+
+      <p>&copy; 2026 Juan Rodriguez (JPSoman). All rights reserved.</p>
+
+    </div>
+
+  </footer>
+
 </body>
+
 </html>
