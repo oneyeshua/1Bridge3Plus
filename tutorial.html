@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Tutorial – CoursePath (1Bridge3+)</title>
+  <meta name="description" content="Complete 6-page walkthrough and button guide for CoursePath (1Bridge3+) on Android." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --badge: #22c55e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--surface-light);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* Quick Jump Bar */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .jump-chip {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--surface-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .jump-chip:hover {
+      background: var(--surface-light);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+      scroll-margin-top: 76px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 700px;
+      font-size: 1rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-light);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .card-top {
+      margin-bottom: 12px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .step-badge.complete {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--badge);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tap-hint {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding-top: 12px;
+      border-top: 1px solid rgba(51, 65, 85, 0.8);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--surface-light);
+      margin-left: 12px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-light);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <a href="index.html" style="color: var(--text); text-decoration: none;">
+            CoursePath <span style="color: var(--muted); font-weight: 400;">/ (1Bridge3+)</span>
+          </a>
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="tutorial.html" class="active">Tutorial</a>
+          <a href="PrivacyPolicy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <span class="pill">Interactive Guide &bull; 6 Pages</span>
+      <h1>1Bridge3+ App Tutorial</h1>
+      <p>
+        This live walkthrough covers every page from Setup to My Courses, highlighting every button and explaining what it does. You can also replay this tour anytime inside the app by tapping the <strong>(?)</strong> button.
+      </p>
+      <div class="jump-nav">
+        <a class="jump-chip" href="#page-1">1. Setup</a>
+        <a class="jump-chip" href="#page-2">2. Check-In</a>
+        <a class="jump-chip" href="#page-3">3. Roadmap</a>
+        <a class="jump-chip" href="#page-4">4. Careers</a>
+        <a class="jump-chip" href="#page-5">5. Requirements</a>
+        <a class="jump-chip" href="#page-6">6. My Courses</a>
+      </div>
+    </section>
+
+    <!-- PAGE 1: SETUP -->
+    <section id="page-1">
+      <div class="page-header">
+        <span class="page-label">Page 1 of 6 &middot; Onboarding Step 1</span>
+        <h2>Setup</h2>
+        <p class="section-subtitle">
+          Pick your province or territory, current grade, and 1 to 3 careers to personalize your course codes and diploma rules.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 1</span>
+            <h3>Tutorial Button</h3>
+            <p>Reopens this full walkthrough anytime during setup.</p>
+          </div>
+          <div class="tap-hint">Tap action: Starts the live tour from Page 1.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 2</span>
+            <h3>Province &amp; Territory Chips</h3>
+            <p>Select any of Canada&rsquo;s 13 provinces or territories so course codes, grades, and diploma rules match your school.</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets your province or territory.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 3</span>
+            <h3>Grade Chips</h3>
+            <p>Choose your current grade (for example, Gr 9&ndash;12 in Ontario, Gr 10&ndash;12 in Alberta, or Sec III&ndash;V in Quebec).</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets your current school grade.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 4</span>
+            <h3>Selected Career Slot Chips</h3>
+            <p>Shows the 1 to 3 careers you have chosen so far.</p>
+          </div>
+          <div class="tap-hint">Tap action: Removes that career from your trio (min 1).</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 5</span>
+            <h3>Career Search Field</h3>
+            <p>Search 900+ careers by title, skill, or trade. An X icon appears when typing to clear your search.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters the career list.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 6</span>
+            <h3>Cluster Filter Chips</h3>
+            <p>Narrow careers by industry (such as Trades &amp; Construction, Health, or STEM &amp; Tech).</p>
+          </div>
+          <div class="tap-hint">Tap action: Shows only careers in that cluster.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 7</span>
+            <h3>Career Card</h3>
+            <p>Selects or deselects a career for your 3-career plan.</p>
+          </div>
+          <div class="tap-hint">Tap action: Toggles career in slots #1&ndash;#3.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 8</span>
+            <h3>Continue Button</h3>
+            <p>Moves to Page 2 (Course Check-In) with your chosen province, grade, and careers.</p>
+          </div>
+          <div class="tap-hint">Tap action: Advances to Course Check-In.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: COURSE CHECK-IN -->
+    <section id="page-2">
+      <div class="page-header">
+        <span class="page-label">Page 2 of 6 &middot; Onboarding Step 2</span>
+        <h2>Course Check-In</h2>
+        <p class="section-subtitle">
+          Quickly tick off high school courses you have already completed before entering the planner.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 1</span>
+            <h3>Back Arrow Button</h3>
+            <p>Returns to Setup if you want to change your province, grade, or chosen careers.</p>
+          </div>
+          <div class="tap-hint">Tap action: Goes back to Page 1 (Setup).</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 2</span>
+            <h3>Course Check-In Card</h3>
+            <p>Displays each course&rsquo;s provincial code, grade, and which chosen careers need it.</p>
+          </div>
+          <div class="tap-hint">Tap action: Marks course as already completed.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 3</span>
+            <h3>Skip Check-In Button</h3>
+            <p>Enters the app immediately without checking off any courses yet.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens Roadmap with all courses remaining.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Step 4</span>
+            <h3>See Courses Left Button</h3>
+            <p>Saves your checked-off courses and opens Roadmap showing exactly what remains.</p>
+          </div>
+          <div class="tap-hint">Tap action: Saves check-in and opens Roadmap.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ROADMAP -->
+    <section id="page-3">
+      <div class="page-header">
+        <span class="page-label">Page 3 of 6 &middot; Home Dashboard</span>
+        <h2>Roadmap</h2>
+        <p class="section-subtitle">
+          Your home dashboard showing courses left to finish, earned credits, and readiness for your chosen careers.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Top Bar</span>
+            <h3>Tutorial Help Button (?)</h3>
+            <p>Always in the top bar on every page so you can replay this full tour anytime.</p>
+          </div>
+          <div class="tap-hint">Tap action: Restarts this Page 1&ndash;6 walkthrough.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Top Bar</span>
+            <h3>Trial Status Button</h3>
+            <p>Shows days left in your 7-day free trial and opens Google Play subscription plans.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens plans &amp; Restore Purchases.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Top Bar</span>
+            <h3>Province &amp; Grade Badge</h3>
+            <p>Shows your province/territory code and grade from every page.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the 13-province picker.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Hero</span>
+            <h3>Hero Province Button</h3>
+            <p>Shortcut to change province or territory and refresh local course codes and credits.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the province picker sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Hero</span>
+            <h3>Hero Grade Button</h3>
+            <p>Updates your current school year and recalculates remaining high school years.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the grade selector dialog.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Hero</span>
+            <h3>Careers Switcher (X/3)</h3>
+            <p>Lets you add, swap, or remove any of your 3 chosen careers quickly.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the quick 3-career picker sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Hero</span>
+            <h3>Full Requirements Link</h3>
+            <p>Opens the Requirements page for target averages, licences, and union pathways.</p>
+          </div>
+          <div class="tap-hint">Tap action: Navigates to Requirements.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Career Scope Chips</h3>
+            <p>View Combined courses across your trio or focus on slot #1, #2, or #3 individually.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters Roadmap to that scope.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Pathways</span>
+            <h3>Entry Pathways Banner</h3>
+            <p>Shows how many Canadian entry pathways exist and total years from your grade.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens pathways on Requirements.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Pathways</span>
+            <h3>Compare Button</h3>
+            <p>Shortcut inside the banner to compare union, college, and university routes side by side.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens Requirements comparison view.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Course Filter Chips</h3>
+            <p>Switch between All Left, Core Required, Recommended, and Finished courses.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters the checklist below.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Course Status Badge</h3>
+            <p>Shows whether a course is Not Started, In Progress, or Completed.</p>
+          </div>
+          <div class="tap-hint">Tap action: Cycles the course&rsquo;s status.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Taking Now Button</h3>
+            <p>Marks the course as currently in progress for your semester.</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets course status to In Progress.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Mark Finished Button</h3>
+            <p>Marks the course completed and updates your earned credits and readiness ring.</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets course status to Completed.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Navigation</span>
+            <h3>Roadmap Tab</h3>
+            <p>Brings you back to Roadmap from any page.</p>
+          </div>
+          <div class="tap-hint">Tap action: Switches to Roadmap.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CAREERS -->
+    <section id="page-4">
+      <div class="page-header">
+        <span class="page-label">Page 4 of 6 &middot; Explorer</span>
+        <h2>Careers</h2>
+        <p class="section-subtitle">
+          Browse 900+ Canadian careers across 12 clusters and manage your 3-career trio.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Trio</span>
+            <h3>Selected Trio Chip</h3>
+            <p>Shows an active career slot (#1&ndash;#3). If you have more than 1 career, an X icon lets you remove it.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens Requirements for that career.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Search</span>
+            <h3>Career Search Field</h3>
+            <p>Search by job title, trade, skill, or degree. Tap the X icon when typing to clear.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters the 900+ career list.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Cluster Filter Chips</h3>
+            <p>Filter careers by industry cluster such as Trades &amp; Construction or Health.</p>
+          </div>
+          <div class="tap-hint">Tap action: Shows careers in the selected cluster.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Union / Apprenticeship Filter</h3>
+            <p>Shows only careers with union, guild, or apprenticeship entry pathways.</p>
+          </div>
+          <div class="tap-hint">Tap action: Toggles the union/apprenticeship filter.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Directory</span>
+            <h3>Browse Unions &amp; Guilds Button</h3>
+            <p>Opens the Canadian Union &amp; Guild Directory organized by industry.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the Union Directory sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Sort</span>
+            <h3>Sort Chips</h3>
+            <p>Reorder results by Featured, Best Match, Fewest Left, or A&ndash;Z.</p>
+          </div>
+          <div class="tap-hint">Tap action: Changes the sort order.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Career Card</span>
+            <h3>Add / Remove Trio Button</h3>
+            <p>Adds a career to your 3-slot trio, removes it, or replaces slot #3 when full.</p>
+          </div>
+          <div class="tap-hint">Tap action: Updates your 3 chosen careers.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Career Card</span>
+            <h3>Requirements Button</h3>
+            <p>Jumps directly to this career&rsquo;s licences, pathways, and timelines.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens Requirements for this career.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Career Card</span>
+            <h3>Courses Left Button</h3>
+            <p>Selects this career and opens its remaining courses on Roadmap.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens Roadmap for this career.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Navigation</span>
+            <h3>Careers Tab</h3>
+            <p>Opens this career explorer from any page.</p>
+          </div>
+          <div class="tap-hint">Tap action: Switches to Careers.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: REQUIREMENTS -->
+    <section id="page-5">
+      <div class="page-header">
+        <span class="page-label">Page 5 of 6 &middot; Qualifications</span>
+        <h2>Requirements</h2>
+        <p class="section-subtitle">
+          Full qualification profile, provincial diploma rules, union &amp; school pathways, licences, and timelines.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Focus</span>
+            <h3>Career Focus Chips</h3>
+            <p>Switch between your chosen careers (#1&ndash;#3) to compare their requirements.</p>
+          </div>
+          <div class="tap-hint">Tap action: Loads that career&rsquo;s dossier.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Trio</span>
+            <h3>Manage 3 Careers Button</h3>
+            <p>Opens the picker sheet to add, swap, or remove careers without leaving this page.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the 3-career picker sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Province</span>
+            <h3>Change Province Button</h3>
+            <p>Switches your province or territory to update diploma rules, regulators, and CEGEP/high school years.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the province picker sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Directory</span>
+            <h3>Union Directory Button</h3>
+            <p>Opens the searchable Canadian Union &amp; Guild Directory with program types and links.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the Union Directory sheet.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Official</span>
+            <h3>Authority Site Link</h3>
+            <p>Opens the official provincial apprenticeship or licensing website in your browser.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the official regulator link.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Pathway Filter Chips</h3>
+            <p>Filter routes by All, Apprenticeship, Union / Guild, College, University, or Earn &amp; Learn.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters the pathway cards below.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Pathway</span>
+            <h3>Pathway Route Card</h3>
+            <p>Expands to reveal entry requirements, training stages, hours, and union/program links.</p>
+          </div>
+          <div class="tap-hint">Tap action: Expands or collapses route details.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Compare</span>
+            <h3>Show / Hide Comparison Button</h3>
+            <p>Toggles the side-by-side table comparing every pathway&rsquo;s timeline and type.</p>
+          </div>
+          <div class="tap-hint">Tap action: Expands or hides the comparison table.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Checklist</span>
+            <h3>Required Course Row</h3>
+            <p>Lets you update course progress right inside Requirements; syncs with all other pages.</p>
+          </div>
+          <div class="tap-hint">Tap action: Cycles Not Started &rarr; In Progress &rarr; Completed.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Navigation</span>
+            <h3>Requirements Tab</h3>
+            <p>Opens this requirements and pathways view from any page.</p>
+          </div>
+          <div class="tap-hint">Tap action: Switches to Requirements.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: MY COURSES -->
+    <section id="page-6">
+      <div class="page-header">
+        <span class="page-label">Page 6 of 6 &middot; Final Page</span>
+        <h2>My Courses</h2>
+        <p class="section-subtitle">
+          Browse every provincial course, track credits, and add custom courses.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Action</span>
+            <h3>Add Course Button</h3>
+            <p>Opens a form to add custom, AP/IB, dual-credit, or local school courses.</p>
+          </div>
+          <div class="tap-hint">Tap action: Opens the Add Custom Course dialog.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Search</span>
+            <h3>Course Search Field</h3>
+            <p>Search courses by title, provincial code, or description.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters the course catalogue.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Status Filter Chips</h3>
+            <p>Filter by All Statuses, Not Started, In Progress, or Completed.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters courses by status.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Filters</span>
+            <h3>Subject Filter Chips</h3>
+            <p>Combine with status filters to focus on Math, Science, Tech &amp; Skilled Trades, and more.</p>
+          </div>
+          <div class="tap-hint">Tap action: Filters courses by subject.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Course Status Badge</h3>
+            <p>Cycles a course between Not Started, In Progress, and Completed. Custom courses also show a delete icon.</p>
+          </div>
+          <div class="tap-hint">Tap action: Cycles the course&rsquo;s status.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Taking Now Button</h3>
+            <p>Marks this course as currently in progress.</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets status to In Progress.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge">Course Card</span>
+            <h3>Mark Finished Button</h3>
+            <p>Marks this course completed and adds its credits to your total.</p>
+          </div>
+          <div class="tap-hint">Tap action: Sets status to Completed.</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="step-badge complete">Tour Complete</span>
+            <h3>My Courses Tab</h3>
+            <p>You&rsquo;ve walked from Page 1 (Setup) to Page 6 (My Courses) and seen every button in 1Bridge3+. Tap (?) anytime to replay.</p>
+          </div>
+          <div class="tap-hint">Tap Finish Tour to start planning.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section style="text-align: center;">
+      <h2>Ready to Start Planning?</h2>
+      <p class="section-subtitle" style="margin: 0 auto 24px;">
+        Head back to the homepage or grab CoursePath (1Bridge3+) on Google Play.
+      </p>
+      <div>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.onebridge3plus.myapp" target="_blank" rel="noopener noreferrer">
+          Get it on Google Play
+        </a>
+        <a class="btn btn-secondary" href="index.html">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Juan Rodriguez (JPSoman). All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
